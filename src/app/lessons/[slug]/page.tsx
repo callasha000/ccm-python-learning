@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
+import { PythonPlayground } from "@/components/editor/python-playground";
+import { ChallengeCard } from "@/components/lesson/challenge-card";
+import { CompletionBar } from "@/components/lesson/completion-bar";
 import { LessonSection } from "@/components/lesson/lesson-section";
 import { ObjectivesCard } from "@/components/lesson/objectives-card";
+import { QuizCard } from "@/components/lesson/quiz-card";
 import { LessonShell } from "@/components/layout/lesson-shell";
 import { getLessonSlugs, getLessons } from "@/lib/lessons/get-lessons";
 import { getLessonBySlug } from "@/lib/lessons/get-lesson-by-slug";
@@ -44,6 +48,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
           {lesson.sections.map((section) => (
             <LessonSection key={section.id} section={section} />
           ))}
+
+          <PythonPlayground
+            starterCode={lesson.tryIt.starterCode}
+            lessonSlug={lesson.slug}
+          />
+
+          {lesson.quiz.questions.map((question) => (
+            <QuizCard key={question.id} question={question} lessonSlug={lesson.slug} />
+          ))}
+
+          <ChallengeCard challenge={lesson.challenge} lessonSlug={lesson.slug} />
+          <CompletionBar lessonSlug={lesson.slug} />
         </div>
       </LessonShell>
     </main>

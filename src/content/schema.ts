@@ -41,6 +41,7 @@ export type LessonChallenge = {
   starterCode: string;
   successCriteria: string[];
   expectedOutput?: string;
+  requiredSnippets?: string[];
 };
 
 export type Lesson = {

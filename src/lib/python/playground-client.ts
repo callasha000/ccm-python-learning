@@ -18,10 +18,35 @@ function createWorker() {
   return new Worker("/pyodide-worker.js", { type: "module" });
 }
 
+function createUnavailableClient(): PlaygroundClient {
+  return {
+    runCode() {
+      return Promise.resolve({
+        status: "error",
+        error: "Python execution is unavailable in this environment.",
+      });
+    },
+    subscribe() {
+      return () => {};
+    },
+    dispose() {},
+  };
+}
+
 export function createPlaygroundClient(
   workerFactory: WorkerFactory = createWorker,
 ): PlaygroundClient {
-  const worker = workerFactory();
+  let worker: Worker;
+
+  try {
+    worker = workerFactory();
+  } catch (error) {
+    if (error instanceof ReferenceError && /Worker is not defined/.test(error.message)) {
+      return createUnavailableClient();
+    }
+
+    throw error;
+  }
   const listeners = new Set<PlaygroundStatusListener>();
   const pending = new Map<string, (result: PlaygroundRunResult) => void>();
   let requestCount = 0;
