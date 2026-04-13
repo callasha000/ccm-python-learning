@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import locale
 from pathlib import Path
 import os
 import re
@@ -79,8 +80,34 @@ class MergeFailure(Exception):
     branch: str
 
 
+def read_prompt_text(prompt_file: Path) -> str:
+    prompt_bytes = prompt_file.read_bytes()
+    attempted: list[str] = []
+    encodings = ["utf-8", "utf-8-sig", locale.getpreferredencoding(False)]
+    if os.name == "nt":
+        encodings.append("cp1252")
+
+    seen: set[str] = set()
+    for encoding in encodings:
+        normalized = encoding.lower()
+        if normalized in seen:
+            continue
+        seen.add(normalized)
+        attempted.append(encoding)
+        try:
+            return prompt_bytes.decode(encoding).rstrip()
+        except UnicodeDecodeError:
+            continue
+
+    attempted_text = ", ".join(attempted)
+    raise ValueError(
+        f"Prompt file is not valid text in any supported encoding ({attempted_text}): "
+        f"{prompt_file}"
+    )
+
+
 def record_latest_task_request(prompt_file: Path) -> str:
-    prompt_text = prompt_file.read_text(encoding="utf-8").rstrip()
+    prompt_text = read_prompt_text(prompt_file)
     REQUEST_RECORD.parent.mkdir(parents=True, exist_ok=True)
     REQUEST_RECORD.write_text(
         "# Latest Task Request\n\n"
