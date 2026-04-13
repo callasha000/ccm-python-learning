@@ -1,0 +1,17 @@
+repo_id: ccm-python-learning
+platform_mode: reference
+reference_workflow:
+  objective: prompt-to-pr
+  requires:
+    - browser
+    - policy
+    - artifacts
+  verification_commands:
+    - python -B -c "import pathlib,sys; required=['AGENTS.md','docs','skills','scripts','harness/repo-config.yaml']; missing=[item for item in required if not pathlib.Path(item).exists()]; sys.exit(0 if not missing else 1)"
+  repair_commands:
+    - python -B -c "import pathlib,sys; required=['AGENTS.md','docs','skills','scripts','harness/repo-config.yaml']; missing=[item for item in required if not pathlib.Path(item).exists()]; sys.exit(0 if not missing else 1)"
+  github:
+    repository_env: GITHUB_REPOSITORY
+    token_env: GITHUB_TOKEN
+    base_branch: main
+    auto_merge: enabled
