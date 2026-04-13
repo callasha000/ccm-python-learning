@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { Container } from "@/components/ui/container";
+import { getLessons } from "@/lib/lessons/get-lessons";
 
 const highlights = [
   {
@@ -17,6 +21,9 @@ const highlights = [
 ];
 
 export default function HomePage() {
+  const lessons = getLessons();
+  const [showLessonMenu, setShowLessonMenu] = useState(false);
+
   return (
     <main className="flex-1 py-10 sm:py-14">
       <Container className="space-y-10">
@@ -42,6 +49,15 @@ export default function HomePage() {
                 >
                   Start the first lesson
                 </Link>
+                <button
+                  type="button"
+                  aria-controls="lesson-catalog"
+                  aria-expanded={showLessonMenu}
+                  onClick={() => setShowLessonMenu((current) => !current)}
+                  className="inline-flex items-center justify-center rounded-full border border-[var(--accent-warm)]/25 bg-white/80 px-6 py-3 font-semibold text-[var(--accent-warm)] transition-transform hover:-translate-y-0.5"
+                >
+                  Open lesson menu
+                </button>
                 <Link
                   href="/reference"
                   className="inline-flex items-center justify-center rounded-full border border-[var(--accent-deep)]/20 bg-white/70 px-6 py-3 font-semibold text-[var(--accent-deep)] transition-transform hover:-translate-y-0.5"
@@ -52,13 +68,14 @@ export default function HomePage() {
             </div>
             <div className="rounded-[1.5rem] border border-black/10 bg-[rgba(255,255,255,0.75)] p-5 backdrop-blur">
               <p className="font-mono text-xs uppercase tracking-[0.28em] text-[var(--muted-ink)]">
-                Lesson flow
+                This workbook ships with
               </p>
-              <ol className="mt-4 space-y-3 text-sm leading-6 text-[var(--muted-ink)]">
-                <li>1. Read one focused concept.</li>
-                <li>2. Try an example in the editor.</li>
-                <li>3. Lock it in with a quick challenge.</li>
-              </ol>
+              <p className="mt-4 font-display text-4xl">{lessons.length} lessons</p>
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-[var(--muted-ink)]">
+                <li>Interactive code editor backed by Pyodide</li>
+                <li>Instant quiz and challenge feedback</li>
+                <li>Reference search and local-only progress tracking</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -73,6 +90,67 @@ export default function HomePage() {
               <p className="mt-3 leading-7 text-[var(--muted-ink)]">{highlight.copy}</p>
             </article>
           ))}
+        </section>
+
+        <section
+          id="lesson-catalog"
+          className="rounded-[2rem] border border-black/10 bg-white/70 p-6 shadow-[0_18px_45px_rgba(71,61,36,0.08)]"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-3">
+              <p className="font-mono text-xs uppercase tracking-[0.28em] text-[var(--accent-deep)]">
+                Lesson catalog
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl">
+                Pick a lesson path that matches your energy today.
+              </h2>
+              <p className="max-w-2xl leading-7 text-[var(--muted-ink)]">
+                Read in order, jump ahead to a reference-heavy topic, or reopen a quick
+                practice pattern when you want a short win.
+              </p>
+            </div>
+            <Link
+              href="/dashboard"
+              className="rounded-full border border-[var(--accent-deep)]/20 bg-[var(--paper)] px-5 py-3 font-semibold text-[var(--accent-deep)]"
+            >
+              View the progress dashboard
+            </Link>
+          </div>
+
+          <div
+            className={
+              showLessonMenu
+                ? "mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+                : "mt-6 hidden gap-4 md:grid md:grid-cols-2 xl:grid-cols-3"
+            }
+          >
+            {lessons.map((lesson, index) => (
+              <article
+                key={lesson.slug}
+                className="rounded-[1.5rem] border border-black/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(246,240,223,0.92))] p-5 shadow-[0_18px_45px_rgba(71,61,36,0.08)]"
+              >
+                <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--muted-ink)]">
+                  Lesson {index + 1}
+                </p>
+                <h3 className="mt-3 font-display text-2xl">{lesson.title}</h3>
+                <p className="mt-3 leading-7 text-[var(--muted-ink)]">{lesson.summary}</p>
+                <div className="mt-4 flex flex-wrap gap-2 text-sm text-[var(--muted-ink)]">
+                  <span className="rounded-full bg-white px-3 py-1">
+                    {lesson.durationMinutes} min
+                  </span>
+                  <span className="rounded-full bg-white px-3 py-1">
+                    {lesson.difficulty}
+                  </span>
+                </div>
+                <Link
+                  href={`/lessons/${lesson.slug}`}
+                  className="mt-5 inline-flex items-center rounded-full bg-[var(--accent-deep)] px-4 py-3 font-semibold text-[var(--paper)]"
+                >
+                  Open {lesson.title}
+                </Link>
+              </article>
+            ))}
+          </div>
         </section>
       </Container>
     </main>

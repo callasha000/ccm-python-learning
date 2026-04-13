@@ -37,6 +37,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
             <p className="mt-4 max-w-3xl text-lg leading-8 text-[var(--muted-ink)]">
               {lesson.summary}
             </p>
+            <div className="mt-5 flex flex-wrap gap-2 text-sm text-[var(--muted-ink)]">
+              <span className="rounded-full bg-[var(--paper)] px-3 py-2">
+                Try-it focus: {lesson.tryIt.title}
+              </span>
+              <span className="rounded-full bg-[var(--paper)] px-3 py-2">
+                Hint: {lesson.tryIt.hint}
+              </span>
+            </div>
           </header>
 
           <ObjectivesCard

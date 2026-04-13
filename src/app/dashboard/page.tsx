@@ -13,9 +13,10 @@ export default function DashboardPage() {
             Progress
           </p>
           <h1 className="font-display text-4xl sm:text-5xl">Your practice dashboard</h1>
-          <p className="max-w-2xl text-lg leading-8 text-[var(--muted-ink)]">
+          <p className="max-w-3xl text-lg leading-8 text-[var(--muted-ink)]">
             See what you have finished, what still needs a quick review, and which lesson
-            should come next.
+            should come next. Progress stays local to this browser, so the dashboard is a
+            private study companion instead of an account system.
           </p>
         </section>
 

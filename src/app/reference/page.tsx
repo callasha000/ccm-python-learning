@@ -18,7 +18,8 @@ export default function ReferencePage() {
           <h1 className="font-display text-4xl sm:text-5xl">Python reference</h1>
           <p className="max-w-3xl text-lg leading-8 text-[var(--muted-ink)]">
             Search for syntax, plain-language summaries, and direct links back into the
-            lessons that use each idea.
+            lessons that use each idea. Treat it like a quick desk-side index when you need
+            a reminder without losing your place.
           </p>
         </section>
 
